@@ -1,0 +1,16 @@
+{
+  "package": "hushmic",
+  "description": "HushMic packaged for NixOS - microphone and recording noise suppression with PipeWire on x86_64 and ARM64",
+  "topics": ["nix", "nixos", "flake", "hushmic", "pipewire", "ladspa", "noise-suppression", "onnxruntime", "aarch64"],
+  "upstream": {
+    "type": "github-release",
+    "owner": "Fovty",
+    "repo": "HushMic"
+  },
+  "packageFile": "package.nix",
+  "hashes": ["hash", "cargoHash"],
+  "verify": {
+    "binary": "hushmic",
+    "args": "--version"
+  }
+}
