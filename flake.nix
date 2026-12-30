@@ -27,6 +27,11 @@
         { pkgs, self', ... }:
         {
           packages.default = pkgs.callPackage ./package.nix { };
+          checks.gui-starts-bare = inputs.std.lib.guiStartsBare {
+            inherit pkgs;
+            app = self'.packages.default;
+            absent.gsettings = "it answers only where GNOME's settings are, and GNOME brings it";
+          };
           checks.audio = pkgs.callPackage ./audio-test.nix { hushmic = self'.packages.default; };
         };
       flake.overlays.default = final: _prev: {
