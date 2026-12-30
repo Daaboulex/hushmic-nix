@@ -106,7 +106,9 @@ rustPlatform.buildRustPackage rec {
     install -Dm644 ${weights2} "$out/share/hushmic/models/dpdfnet2_48khz_hr.weights.f32"
     install -Dm644 packaging/hushmic.desktop "$out/share/applications/hushmic.desktop"
     install -Dm644 packaging/hushmic-clean.desktop "$out/share/applications/hushmic-clean.desktop"
-    install -Dm644 packaging/hushmic-256.png "$out/share/icons/hicolor/256x256/apps/hushmic.png"
+    for icon in packaging/tray/hicolor/*/apps/hushmic.*; do
+      install -Dm644 "$icon" "$out/share/icons/hicolor/''${icon#packaging/tray/hicolor/}"
+    done
     for size in 16x16 22x22 24x24 32x32 48x48 64x64 128x128 256x256; do
       for icon in hushmic-tray hushmic-tray-off hushmic-tray-bypass hushmic-tray-mute hushmic-tray-error; do
         install -Dm644 "packaging/tray/hicolor/$size/status/$icon.png" \
