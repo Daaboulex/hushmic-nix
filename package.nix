@@ -9,7 +9,9 @@
   pkg-config,
   onnxruntime,
   libopus,
+  dbus,
   ffmpeg-headless,
+  fontconfig,
   pipewire,
   libGL,
   libxkbcommon,
@@ -123,7 +125,13 @@ rustPlatform.buildRustPackage rec {
     done
     wrapProgram "$out/bin/hushmic" \
       --prefix PATH : ${lib.makeBinPath [ pipewire ]} \
-      --suffix PATH : ${lib.makeBinPath [ ffmpeg-headless ]} \
+      --suffix PATH : ${
+        lib.makeBinPath [
+          dbus
+          ffmpeg-headless
+          fontconfig
+        ]
+      } \
       --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath guiLibs} \
       --set HUSHMIC_PLUGIN_SO "$out/lib/ladspa/libdpdfnet_ladspa.so" \
       --set HUSHMIC_MODEL_DIR "$out/share/hushmic/models" \
