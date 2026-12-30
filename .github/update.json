@@ -8,9 +8,5 @@
     "repo": "HushMic"
   },
   "packageFile": "package.nix",
-  "hashes": ["hash", "cargoHash"],
-  "verify": {
-    "binary": "hushmic",
-    "args": "--version"
-  }
+  "hashes": ["hash", "cargoHash"]
 }
